@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075e45"><link rel="manifest" href="manifest.webmanifest">
+<title>হাজী খুইল্ল্যা মিয়া আল-আকসা জামে মসজিদ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#17352b;font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{background:#075e45;color:white;padding:22px 16px;text-align:center}header h2{font-size:20px;margin:0 0 6px}header p{margin:0;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}.card{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #0001}
+h3{margin:0 0 12px;color:#075e45}label{display:block;font-size:14px;margin:9px 0 4px}
+input,select,button{font:inherit;width:100%;padding:11px;border:1px solid #cbd8d1;border-radius:9px;background:white}
+button{background:#087653;color:white;border:0;font-weight:650;margin-top:10px}button.secondary{background:#e7f1ec;color:#075e45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{font-size:23px;font-weight:750}.muted{font-size:12px;color:#61756c}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 5px;border-bottom:1px solid #e4ebe7;text-align:left}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav button{width:auto;flex:1;padding:9px 5px}
+section[hidden]{display:none}.scroll{overflow:auto}
+@media(max-width:440px){.grid{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><h2>হাজী খুইল্ল্যা মিয়া আল-আকসা জামে মসজিদ</h2><p>মাসিক চাঁদা • আয়-ব্যয় • হিসাব বিবরণী</p></header>
+<main>
+<div class="card"><div class="grid">
+<div><div class="muted">মোট আয়</div><div class="stat" id="income">৳০</div></div>
+<div><div class="muted">মোট ব্যয়</div><div class="stat" id="expense">৳০</div></div>
+<div><div class="muted">বর্তমান余额</div><div class="stat" id="balance">৳০</div></div>
+<div><div class="muted">সদস্য</div><div class="stat">২৭</div></div>
+</div></div>
+<nav><button onclick="show('dues')">মাসিক চাঁদা</button><button onclick="show('entry')">আয়/ব্যয়</button><button onclick="show('report')">বিবরণী</button><button onclick="show('backup')">ব্যাকআপ</button></nav>
+<section id="dues" class="card"><h3>মাসিক চাঁদা জমা</h3>
+<label>সদস্য নির্বাচন</label><select id="member"></select>
+<div class="grid"><div><label>বছর</label><input id="year" type="number" value="2026"></div><div><label>মাস</label><select id="month"><option value="1">জানুয়ারি</option><option value="2">ফেব্রুয়ারি</option><option value="3">মার্চ</option><option value="4">এপ্রিল</option><option value="5">মে</option><option value="6">জুন</option><option value="7">জুলাই</option><option value="8">আগস্ট</option><option value="9">সেপ্টেম্বর</option><option value="10">অক্টোবর</option><option value="11">নভেম্বর</option><option value="12">ডিসেম্বর</option></select></div></div>
+<label>জমার পরিমাণ (টাকা)</label><input id="duesAmount" type="number" value="500">
+<label>জমার তারিখ</label><input id="duesDate" type="date">
+<button onclick="addDues()">চাঁদা জমা সংরক্ষণ</button><p class="muted">প্রতি সদস্যের একই মাসে একবারের বেশি চাঁদা এন্ট্রি করা যাবে না।</p>
+</section>
+<section id="entry" class="card" hidden><h3>অন্যান্য আয় / ব্যয়</h3>
+<label>ধরন</label><select id="kind"><option value="income">আয়</option><option value="expense">ব্যয়</option></select>
+<label>বিবরণ</label><input id="desc" placeholder="যেমন: দান, বিদ্যুৎ বিল">
+<label>টাকার পরিমাণ</label><input id="amount" type="number" min="1">
+<label>তারিখ</label><input id="date" type="date"><button onclick="addEntry()">সংরক্ষণ</button></section>
+<section id="report" class="card" hidden><h3>হিসাবের বিবরণী</h3><div class="scroll"><table><thead><tr><th>তারিখ</th><th>বিবরণ</th><th>ধরন</th><th>টাকা</th></tr></thead><tbody id="rows"></tbody></table></div><button class="secondary" onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ</button></section>
+<section id="backup" class="card" hidden><h3>ডাটা ব্যাকআপ</h3><button onclick="backup()">ব্যাকআপ ডাউনলোড</button><label>ব্যাকআপ ফাইল ফিরিয়ে আনুন</label><input id="restoreFile" type="file" accept=".json"><button class="secondary" onclick="restore()">রিস্টোর</button><p class="muted">এই প্রাথমিক সংস্করণে তথ্য এই ফোনের ব্রাউজারে থাকে। নিয়মিত ব্যাকআপ রাখুন। এটি এখনো অনলাইন সিঙ্ক বা নিরাপদ বহু-ব্যবহারকারী লগইন সমর্থন করে না।</p></section>
+</main>
+<script>
+const members=["হাজী শামসুল আলম","হারুনুর রশীদ","মুছা আলম","আবদুল কাদের","জাহাঙ্গীর আলম","মুহাম্মাদ নেজাম","মুহাম্মাদ নাছির","মুহাম্মাদ তাহের","মুহাম্মাদ বক্কর","মুহাম্মাদ তাহের","মুহাম্মাদ ইউছুফ","মুহাম্মাদ ফোরক আহমেদ","মুহাম্মাদ সালা উদ্দিন","মুহাম্মাদ আমীনুল হক","মুহাম্মাদ জামাল উদ্দিন","মুহাম্মাদ বাবুল সওদাগর","মুহাম্মাদ আবুল বশর","মুহাম্মাদ আবু আহমেদ","মুহাম্মাদ সোহেল","মুহাম্মাদ জসিম","মুহাম্মাদ কাশেম","মুহাম্মাদ তফাজ্জল আহমেদ","মুহাম্মাদ বজল আহমেদ","মুহাম্মাদ দিদারুল আলম","মুহাম্মাদ সেলিম","মুহাম্মাদ রহিম","মুহাম্মাদ জামাল উদ্দিন (মনা)"];
+let data=JSON.parse(localStorage.getItem('mosqueData')||'{"entries":[]}');
+const $=id=>document.getElementById(id), money=n=>'৳'+Number(n||0).toLocaleString('bn-BD');
+members.forEach((m,i)=>{let o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+m;$('member').append(o)});
+$('duesDate').value=new Date().toISOString().slice(0,10);$('date').value=$('duesDate').value;
+function save(){localStorage.setItem('mosqueData',JSON.stringify(data));render()}
+function addDues(){let i=+$('member').value,y=+$('year').value,m=+$('month').value,a=+$('duesAmount').value; if(a<=0)return alert('সঠিক টাকা লিখুন');if(data.entries.some(e=>e.dues&&e.member===i&&e.year===y&&e.month===m))return alert('এই মাসের চাঁদা আগে জমা হয়েছে');data.entries.push({dues:true,member:i,desc:members[i]+' — মাসিক চাঁদা',kind:'income',amount:a,date:$('duesDate').value,year:y,month:m});save();alert('চাঁদা জমা সংরক্ষণ হয়েছে')}
+function addEntry(){let a=+$('amount').value;if(!$('desc').value||a<=0)return alert('বিবরণ ও সঠিক টাকা লিখুন');data.entries.push({desc:$('desc').value,kind:$('kind').value,amount:a,date:$('date').value});save();alert('হিসাব সংরক্ষণ হয়েছে')}
+function render(){let inc=data.entries.filter(e=>e.kind==='income').reduce((s,e)=>s+e.amount,0),out=data.entries.filter(e=>e.kind==='expense').reduce((s,e)=>s+e.amount,0);$('income').textContent=money(inc);$('expense').textContent=money(out);$('balance').textContent=money(inc-out);$('rows').innerHTML=data.entries.slice().reverse().map(e=>`<tr><td>${e.date||''}</td><td>${e.desc}</td><td>${e.kind==='income'?'আয়':'ব্যয়'}</td><td>${money(e.amount)}</td></tr>`).join('')}
+function show(id){['dues','entry','report','backup'].forEach(x=>$(x).hidden=x!==id);render()}
+function backup(){let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mosque-account-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(){let f=$('restoreFile').files[0];if(!f)return alert('ফাইল নির্বাচন করুন');let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!Array.isArray(v.entries))throw 0;data=v;save();alert('ব্যাকআপ ফিরিয়ে আনা হয়েছে')}catch(e){alert('ফাইলটি সঠিক নয়')}};r.readAsText(f)}
+render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
